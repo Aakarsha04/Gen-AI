@@ -1,0 +1,32 @@
+RAG -Retrieval Augmented Generation
+😊🤣😍👍✌️🤷‍♂️🎶💖
+What is RAG ?
+
+RAG(Retrieval   Augmented Generation) is a technique that retrieves the relevant imformation from the 
+external source and used to generate information accurate,context based by using LLM.
+
+it's a part of AI
+
+Where it is used?
+
+Chatbots
+Chatbots + AI Agents
+Chatbots + MCP(Model context protocol)
+
+https://www.google.com,
+https://www.amazon.in,
+https://www.wikipedia.org
+
+<html>
+<head><title>Python Practice</title></head>
+<body>
+<h1>Welcome to Python</h1>
+<p>Learn Regular Expressions.</p>
+<a href="https://www.google.com">Google</a>
+<div>Practice coding every day.</div>
+<b>Python is easy to learn.python is easy to learn.</b>
+<p>Regex helps clean text data.</p>
+</body>
+</html>
+
+Where it is used?

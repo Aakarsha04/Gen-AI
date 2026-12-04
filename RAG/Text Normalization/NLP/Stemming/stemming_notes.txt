@@ -1,0 +1,10 @@
+What is stemming ?
+
+Stemming is a NLp Technique that reduces the words to its root form by removing the prefixes or suffixes.
+it doesnot follow the dictionary,we use in small projects not in real projects.
+example :
+reading-> reading
+studies-> studi
+removing->remov
+
+only word by word
