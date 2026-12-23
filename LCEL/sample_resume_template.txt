@@ -1,0 +1,50 @@
+[FULL NAME]
+[JOB TITLE]
+
+Email: [EMAIL] | Phone: [PHONE]
+LinkedIn: [LINKEDIN URL] | GitHub: [GITHUB URL]
+
+PROFESSIONAL SUMMARY
+[Brief summary of experience, skills, and career goals.]
+
+TECHNICAL SKILLS
+- Programming:
+- Data Analysis:
+- Machine Learning:
+- Visualization:
+- Tools:
+- Cloud and Databases:
+- Statistics:
+
+PROFESSIONAL EXPERIENCE
+[JOB TITLE] | [COMPANY]
+[START DATE] – [END DATE]
+- [Achievement or responsibility]
+- [Achievement or responsibility]
+
+[JOB TITLE] | [COMPANY]
+[START DATE] – [END DATE]
+- [Achievement or responsibility]
+- [Achievement or responsibility]
+
+PROJECTS
+[PROJECT NAME]
+- [Description of the project]
+- [Technologies used]
+- [Outcome or metric]
+
+[PROJECT NAME]
+- [Description of the project]
+- [Technologies used]
+- [Outcome or metric]
+
+EDUCATION
+[DEGREE]
+[UNIVERSITY], [GRADUATION YEAR]
+
+CERTIFICATIONS
+- [Certification name]
+- [Certification name]
+
+AWARDS
+- [Award name and year]

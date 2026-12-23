@@ -1,0 +1,52 @@
+Chuncking 
+
+What is Chuncking?
+
+It converts or splits the document into small parts(chunks).
+
+Why it is required ,can we take the entire context?
+
+No,if we take the entire context(document),during retrieval we wont be getting relevant chunks.
+
+Chunking helps to retrieve the Correct chunks 
+
+Chunking techniques
+
+1. Fixed size Chunking
+2. Chunk overlap chunking or sliding window chunking
+3. Sentence based Chunking
+4. Paragraph based Chunking
+5. Recursive chunking
+6. Semantic chunking
+7. Document structured chunking 
+8. Agent - LLM based chunking
+
+
+1. Fixed size chunking:
+   it split with help of chunk_size
+   if chunk_size=10 in each chunk it stroes the 10 characters
+   context=It converts or splits the document into small parts(chunks).
+   chunk 1-> It convert
+   chunk 2-> s or split
+   chunk 3-> s the docu
+   chunk 4-> ment into 
+   chunk 5-> small part
+   chunk 6-> s(chunks).
+
+
+   Drawback in fixed size chunking
+   1. Breaks the word
+   2. No relation between chunks
+ 
+2. Chunk overlap chunking or sliding window chunking
+   it uses chunk_size and overlap
+   context=It converts or splits the document into small parts(chunks).
+   Why it is required ,can we take the entire context?
+   No,if we take the entire context(document),during retrieval we wont be getting relevant chunks.
+  
+
+   chunk_size=100
+   overlap=it should be 20 to 25% of chunk_size
+3. Sentence based Chunking - .
+4. Paragraph based Chunking - \n\n
+

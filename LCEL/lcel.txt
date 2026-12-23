@@ -1,0 +1,17 @@
+LCEL:
+* stand for"LANG CHAIN EXPRESSION LANGUAGE"
+* It combines 3 steps and  executes one after  one(sequentially)
+* we combine this 3 steps with the help of |(pipe) operator
+
+Example:
+lcel_chain=prompt_template|llm|parser
+
+steps:
+1)prompt
+2)llm
+3)parser(similar to type casting)-converts llm to output
+
+How to connect multiple lcel chains:
+1st chain : It should detect the language of input text(prompt)
+2nd chain : lcel_chain=prompt_template|llm|parser(llm)
+3rd chain : summarize the given text in detected lang from translated text(parser)

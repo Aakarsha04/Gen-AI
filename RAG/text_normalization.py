@@ -1,4 +1,4 @@
-from langchain_community.document_loaders import TextLoader
+from langchain_community.document_loaders import TextLoader,PyPDFLoader
 import re
 from pathlib import Path
 import emoji
@@ -8,11 +8,22 @@ import string
 from nltk.stem import PorterStemmer,SnowballStemmer,LancasterStemmer,WordNetLemmatizer
 from nltk.tokenize import word_tokenize
 import spacy
+from importlib.resources import files
+from symspellpy import SymSpell,Verbosity
 
 
 class Text_cleaning:
     def __init__(self,data):
         self.data=data
+        self.sym_spell = SymSpell(max_dictionary_edit_distance=2, prefix_length=7)
+        path = files("symspellpy") / "frequency_dictionary_en_82_765.txt"
+        self.sym_spell.load_dictionary(str(path), term_index=0, count_index=1)
+    def remove_html(self):
+        self.data=re.sub(r'<[^>]+>',"",self.data)
+        return self.data
+    def remove_url(self):
+        self.data=re.sub(r'https?://\S+|www\.\S+',"",self.data)
+        return self.data
     def to_lower(self):
         self.data=self.data.lower()
         return self.data
@@ -24,9 +35,6 @@ class Text_cleaning:
         return self.data
     def remove_url(self):
         self.data=re.sub(r'https?://\S+|www\.\S+',"",self.data)
-        return self.data
-    def remove_html(self):
-        self.data=re.sub(r'<[^>]+>',"",self.data)
         return self.data
     def remove_duplicates(self):
         data_list=re.split(r'[!.?,]',self.data)
@@ -43,8 +51,16 @@ class Text_cleaning:
     def expanding_the_words(self):
         self.data=contractions.fix(self.data)
         return self.data
+    # def correct_the_words(self):
+    #     self.data=str(TextBlob(self.data).correct())
+    #     return self.data
     def correct_the_words(self):
-        self.data=str(TextBlob(self.data).correct())
+        words = self.data.split()
+        corrected = []
+        for word in words:
+            suggestions = self.sym_spell.lookup(word, Verbosity.TOP, max_edit_distance=2)
+            corrected.append(suggestions[0].term if suggestions else word)
+        self.data = " ".join(corrected)
         return self.data
     def remove_punctuation(self):
         punc=string.punctuation
@@ -80,14 +96,14 @@ class Text_cleaning:
         elif op==2:
             ls=LancasterStemmer()
             self.temp=[]
-            for token in self.data:
+            for token in self.tokens:
                 self.temp.append(ls.stem(token))
             self.data=" ".join(self.temp)
             return self.data
         elif op==3:
             sb=SnowballStemmer('english')
             self.temp=[]
-            for token in self.data:
+            for token in self.tokens:
                 self.temp.append(sb.stem(token))
             self.data=" ".join(self.temp)
             return self.data
@@ -95,96 +111,10 @@ class Text_cleaning:
         return self.data
 
 
-file_path = Path(input("Enter file path: "))
-data=TextLoader(str(file_path),encoding='utf-8')
-data=data.load()
-data = data[0].page_content
-cleaned_text=Text_cleaning(data)
-# cleaned_text.to_lower()
-# print(cleaned_text.remove_Extra_Space())
-# print(cleaned_text.remove_Special_Characters())
-# print(cleaned_text.remove_url())
-# cleaned_text.remove_html()
-# print(cleaned_text.remove_duplicates())
-# print(cleaned_text.handling_emojis())
-# print(cleaned_text.expanding_the_words())
-# print(cleaned_text.correct_the_words())
 
 
-while True:
 
-    print("\n----- TEXT NORMALIZATION MENU -----")
-    print("1. Convert to Lowercase")
-    print("2. Remove Extra Spaces")
-    print("3. Remove Special Characters")
-    print("4. Remove URLs")
-    print("5. Remove HTML Tags")
-    print("6. Remove Duplicate Sentences")
-    print("7. Handle Emojis")
-    print("8. Expand Contractions")
-    print("9. Correct Spelling")
-    print("10. Remove Punctuation")
-    print("11. Lemmatization")
-    print("12. Stemming")
-    print("13. Display Cleaned Data")
-    print("14. Exit")
-
-    choice = int(input("\nSelect an option: "))
-
-    match choice:
-
-        case 1:
-            print(cleaned_text.to_lower())
-
-        case 2:
-            print(cleaned_text.remove_Extra_Space())
-
-        case 3:
-            print(cleaned_text.remove_Special_Characters())
-
-        case 4:
-            print(cleaned_text.remove_url())
-
-        case 5:
-            print(cleaned_text.remove_html())
-
-        case 6:
-            print(cleaned_text.remove_duplicates())
-
-        case 7:
-            print(cleaned_text.handling_emojis())
-
-        case 8:
-            print(cleaned_text.expanding_the_words())
-
-        case 9:
-            print(cleaned_text.correct_the_words())
-
-        case 10:
-            print(cleaned_text.remove_punctuation())
-        case 11:
-            print("1. NLTK")
-            print("2. Spacy")
-            
-            option = int(input("Enter your option: "))
-            
-            print(cleaned_text.Lemmatization(option))
-        case 12:
-
-            print("1. Porter Stemmer")
-            print("2. Lancaster Stemmer")
-            print("3. Snowball Stemmer")
-
-            option = int(input("Enter your option: "))
-            print(cleaned_text.Stemming(option))
-        case 13:
-            print(cleaned_text.cleaned_data())
-
-        case 14:
-            print("Exiting normalization...")
-            break
-
-        case _:
-            print("Invalid option. Please select again.")
+    
+        
 
 

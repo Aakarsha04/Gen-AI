@@ -1,0 +1,55 @@
+Aakarsha Gangalakunta
+Data Scientist | Machine Learning Engineer
+
+Email: aakarsha@example.com | Phone: (555) 123-4567
+LinkedIn: linkedin.com/in/aakarsha-gangalakunta | GitHub: github.com/aakarsha
+
+PROFESSIONAL SUMMARY
+Data science and machine learning professional with experience developing predictive models,
+analyzing complex datasets, and communicating actionable insights. Skilled in Python,
+SQL, statistical modeling, and building end-to-end machine learning workflows.
+
+TECHNICAL SKILLS
+- Programming: Python, SQL, R
+- Data Analysis: Pandas, NumPy, SciPy, Excel
+- Machine Learning: Scikit-learn, classification, regression, clustering
+- Visualization: Matplotlib, Seaborn, Tableau
+- Tools: Git, Jupyter Notebook, Docker
+- Cloud and Databases: AWS fundamentals, PostgreSQL
+- Statistics: Hypothesis testing, A/B testing, probability, feature engineering
+
+PROFESSIONAL EXPERIENCE
+Machine Learning Intern | Analytics Solutions Inc.
+June 2024 – December 2024
+- Built a customer churn prediction model that improved recall by 18%.
+- Cleaned and analyzed datasets containing more than 500,000 records.
+- Engineered features and evaluated Logistic Regression and Random Forest models.
+- Presented findings and recommendations to stakeholders using Tableau dashboards.
+
+Data Analytics Intern | Innovate Data Group
+January 2024 – May 2024
+- Automated weekly reporting workflows using Python and SQL.
+- Conducted exploratory analysis to identify trends and anomalies in sales data.
+- Collaborated with business teams to define KPIs and reporting requirements.
+
+PROJECTS
+Sales Forecasting
+- Developed time-series forecasting models to predict monthly sales.
+- Compared baseline, moving-average, and regression approaches.
+- Evaluated performance using MAE and RMSE.
+
+Resume Screening NLP System
+- Built a text-processing pipeline using TF-IDF and supervised machine learning.
+- Classified resumes by role and extracted relevant skills and experience.
+- Improved model accuracy through preprocessing and hyperparameter tuning.
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of Example, 2024
+
+CERTIFICATIONS
+- Google Data Analytics Professional Certificate
+- AWS Certified Cloud Practitioner
+
+AWARDS
+- Dean's List, 2022–2024
